@@ -1,11 +1,12 @@
 === BMLT Minutes ===
 
 Contributors: bmltenabled, pjaudiomv
+Donate link: https://bmltproject.org/donate/
 Tags: meeting minutes, pdf, documents, agenda, bmlt
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +111,9 @@ Yes. The `uninstall.php` script removes the plugin's settings and deletes all mi
 2. Admin **Meeting Minutes** list view, with columns for Meeting Date, File / Link, Author, and Committees.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+* Update for WordPress compatability.
 
 = 1.1.0 =
 Adds per-user Committee Scope. Nested committees are now grouped by their full path in the [bmlt_minutes] list.

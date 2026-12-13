@@ -3,7 +3,7 @@
  * Plugin Name: BMLT Minutes
  * Plugin URI: https://wordpress.org/plugins/bmlt-minutes/
  * Description: Publish NA service committee meeting minutes (PDF, DOCX, XLSX, Google Doc links) with a simple shortcode.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: bmltenabled
  * Author URI: https://bmlt.app
  * License: GPL v2 or later
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BMLT_MINUTES_VERSION', '1.1.0' );
+define( 'BMLT_MINUTES_VERSION', '1.1.1' );
 define( 'BMLT_MINUTES_FILE', __FILE__ );
 define( 'BMLT_MINUTES_URL', plugin_dir_url( __FILE__ ) );
 define( 'BMLT_MINUTES_PATH', plugin_dir_path( __FILE__ ) );
@@ -31,6 +31,8 @@ class BMLT_Minutes {
 	const META_ATTACHMENT = '_bmlt_minutes_attachment_id';
 	const NONCE_FIELD     = 'bmlt_minutes_meta_nonce';
 	const NONCE_ACTION    = 'bmlt_minutes_meta_save';
+
+	const DONATE_URL = 'https://bmltproject.org/donate/';
 
 	const DEFAULT_COMMITTEES = [
 		'Area Service Committee',
@@ -130,6 +132,7 @@ class BMLT_Minutes {
 		add_filter( 'wp_handle_upload_prefilter', [ static::class, 'reject_oversize_upload' ] );
 
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ static::class, 'settings_link' ] );
+		add_filter( 'plugin_row_meta', [ static::class, 'plugin_row_meta' ], 10, 2 );
 	}
 
 	// -------------------------------------------------------------------------
@@ -1385,6 +1388,13 @@ class BMLT_Minutes {
 		return $links;
 	}
 
+	public static function plugin_row_meta( array $links, string $file ): array {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate', 'bmlt-minutes' ) . '</a>';
+		}
+		return $links;
+	}
+
 	public static function admin_menu(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . self::CPT,
@@ -1418,6 +1428,13 @@ class BMLT_Minutes {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'BMLT Minutes Settings', 'bmlt-minutes' ); ?></h1>
+			<div class="card">
+				<h2><?php esc_html_e( 'Support the BMLT Project', 'bmlt-minutes' ); ?></h2>
+				<p><?php esc_html_e( 'BMLT Minutes is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for everyone who uses them.', 'bmlt-minutes' ); ?></p>
+				<p>
+					<a href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e( 'Donate', 'bmlt-minutes' ); ?></a>
+				</p>
+			</div>
 
 			<?php settings_errors(); ?>
 
