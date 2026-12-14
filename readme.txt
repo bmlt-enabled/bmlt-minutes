@@ -50,7 +50,7 @@ Shortcode attributes:
 * `limit` — Max items to render. `-1` (default) = no limit.
 * `order` — `desc` (default, newest first) or `asc`.
 * `group_by` — `committee` (default), `year`, or `none`.
-* `show_excerpt` — `true` or `false` (default). Shows each post's excerpt under the link.
+* `show_excerpt` — `true` or `false` (default). Shows each post's excerpt under the link: the Excerpt field if set, otherwise the start of the post body. Minutes with neither (just a title and a file) show nothing extra.
 
 == Installation ==
 

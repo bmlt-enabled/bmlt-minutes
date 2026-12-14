@@ -48,7 +48,7 @@ Configured under **Minutes → Settings**.
 | `limit`        | `-1`        | Max items to render. `-1` = no limit.                        |
 | `order`        | `desc`      | `desc` (newest first) or `asc`.                              |
 | `group_by`     | `committee` | `committee`, `year`, or `none`.                              |
-| `show_excerpt` | `false`     | `true` to show each post's excerpt under the link.           |
+| `show_excerpt` | `false`     | `true` to show each post's excerpt under the link: the Excerpt field if set, otherwise the start of the post body. Minutes with neither show nothing extra. |
 
 ## Password Protection
 
